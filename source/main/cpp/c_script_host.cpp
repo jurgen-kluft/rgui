@@ -9,7 +9,7 @@
 #include "main/c_script_host.h"
 
 #include "ccova/vm.h"
-#include "ccova/program_image.h"
+#include "ccova/linked_program.h"
 
 namespace ncore
 {

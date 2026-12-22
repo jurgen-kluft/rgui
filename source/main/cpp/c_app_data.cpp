@@ -56,7 +56,7 @@ namespace ncore
         const u32 house_meta_capacity    = 4 * cKB;  // SRAM capacity of allocated house meta memory
         const u32 house_global_capacity  = 2 * cKB;  // SRAM capacity of allocated house global memory
         const u32 house_sensors_capacity = 2 * cKB;  // SRAM capacity of allocated house sensors memory
-        app_data->m_house                = alloc_house(house_meta_capacity, house_global_capacity, house_sensors_capacity);
+        app_data->m_house                = alloc_house(house_global_capacity, house_sensors_capacity);
 
         fsm_state_data_t* state_data = &app_data->m_state_data;
         state_data->m_state_data     = 0;

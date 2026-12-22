@@ -15,7 +15,7 @@ namespace ncore
 {
     struct app_vm_t
     {
-        segment_memory_t        m_external;
+        segment_memory_t        m_external[ExternMemoryBankCount];
         segment_memory_t        m_frame;
         segment_memory_t        m_bss;
         segment_memory_t        m_data;
@@ -99,7 +99,10 @@ namespace ncore
         vm_segments_t segments;
         segments.m_frame    = app_vm->m_frame;
         segments.m_bss      = app_vm->m_bss;
-        segments.m_external = app_vm->m_external;
+        for (u32 i = 0; i < ExternMemoryBankCount; ++i)
+        {
+            segments.m_external[i] = app_vm->m_external[i];
+        }
         segments.m_data     = app_vm->m_data;
         segments.m_stack    = app_vm->m_stack;
 

@@ -32,10 +32,6 @@ namespace ncore
 
         switch (data_type)
         {
-            case nnet::MSG_TYPE_HOUSE_META_DATA:
-                out_buffer.m_buffer = (u8*)app_data->m_house->m_meta;
-                out_buffer.m_length = app_data->m_house->m_meta_capacity_size;
-                return true;
             case nnet::MSG_TYPE_HOUSE_GLOBAL_DATA:
                 out_buffer.m_buffer = (u8*)app_data->m_house->m_global;
                 out_buffer.m_length = app_data->m_house->m_global_capacity_size;
@@ -56,7 +52,6 @@ namespace ncore
         app_data_t* app_data = (app_data_t*)on_complete_context;
         switch (data_type)
         {
-            case nnet::MSG_TYPE_HOUSE_META_DATA: set_house_meta_data(app_data->m_house, buffer.m_buffer, buffer.m_length); break;
             case nnet::MSG_TYPE_HOUSE_GLOBAL_DATA: set_house_global_data(app_data->m_house, buffer.m_buffer, buffer.m_length); break;
             case nnet::MSG_TYPE_HOUSE_SENSOR_DATA: set_house_sensor_data(app_data->m_house, buffer.m_buffer, buffer.m_length); break;
         }
@@ -67,7 +62,6 @@ namespace ncore
         app_data_t* app_data = (app_data_t*)on_abort_context;
         switch (data_type)
         {
-            case nnet::MSG_TYPE_HOUSE_META_DATA: app_data->m_house->m_meta_data_size = 0; break;
             case nnet::MSG_TYPE_HOUSE_GLOBAL_DATA: app_data->m_house->m_global_data_size = 0; break;
             case nnet::MSG_TYPE_HOUSE_SENSOR_DATA: app_data->m_house->m_sensors_data_size = 0; break;
         }

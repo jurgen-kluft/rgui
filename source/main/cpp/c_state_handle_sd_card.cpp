@@ -92,15 +92,6 @@ namespace ncore
                 }
             }
 
-            filename = "house_meta.bin";
-            if (s_has_newer_version(filename, 0, get_house_meta_version(app_data->m_house)))
-            {
-                if (s_read_file(filename, (u8*)app_data->m_house->m_meta, app_data->m_house->m_meta_capacity_size, app_data->m_house->m_meta_data_size))
-                {
-                    app_data->m_house_meta_source = EDATA_SOURCE_SD_CARD;
-                }
-            }
-
             filename = "house_sensors.bin";
             if (s_has_newer_version(filename, 0, get_house_sensors_version(app_data->m_house)))
             {

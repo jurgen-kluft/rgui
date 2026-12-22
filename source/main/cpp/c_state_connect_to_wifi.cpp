@@ -1,5 +1,4 @@
 #include "rcore/c_app.h"
-#include "rcore/c_network.secret.h"
 #include "rcore/c_log.h"
 
 #include "main/c_app_data.h"
